@@ -21,15 +21,26 @@ export default function PhoneField() {
 
     return (
         <div className="space-y-1">
-            <label htmlFor="phoneNumber" className='text-gray-700 mb-2'>Numéro de téléphone</label>
-            <div className="flex gap-2 mt-2">
+            <label htmlFor="phoneNumber" className="text-gray-700 mb-2">
+                Numéro de téléphone
+            </label>
+
+            {/* Bloc unique country + number */}
+            <div className="flex border-2 border-gray-200 rounded-lg overflow-hidden focus-within:border-black transition-colors">
+                {/* Sélecteur pays */}
                 <Controller
                     name="countryCode"
                     control={control}
                     render={({ field }) => (
                         <Popover open={open} onOpenChange={setOpen}>
                             <PopoverTrigger asChild>
-                                <Input {...field} readOnly className="w-24 cursor-pointer text-gray-700" />
+                                <button
+                                    type="button"
+                                    className="flex items-center gap-2 px-4 bg-gray-100 hover:bg-gray-200 transition-colors"
+                                >
+                                    {/* <span className="text-lg">{selectedCountry.flag}</span> */}
+                                    <span className="font-medium">{selectedCountry.code}</span>
+                                </button>
                             </PopoverTrigger>
                             <PopoverContent className="w-48">
                                 <Command>
@@ -40,8 +51,10 @@ export default function PhoneField() {
                                                 field.onChange(c.code);
                                                 setOpen(false);
                                             }}
+                                            className="flex justify-between items-center"
                                         >
-                                            <span>{c.flag} {c.name}</span> {c.code === countryCode && <Check />}
+                                            <span>{c.flag} {c.name}</span>
+                                            {c.code === countryCode && <Check />}
                                         </CommandItem>
                                     ))}
                                 </Command>
@@ -50,19 +63,23 @@ export default function PhoneField() {
                     )}
                 />
 
+                {/* Input téléphone */}
                 <Controller
                     name="phoneNumber"
                     control={control}
                     render={({ field }) => (
-                        <Input {...field} placeholder="77 123 45 67" className="flex-1" />
+                        <Input
+                            {...field}
+                            placeholder="77 123 45 67"
+                            className="flex-1 rounded-none border-none focus:ring-0 focus:outline-none"
+                        />
                     )}
                 />
             </div>
 
+            {/* Erreurs */}
             {formState.errors.phoneNumber?.message && (
-                <p className="text-red-500 text-sm mt-1">
-                    {String(formState.errors.phoneNumber.message)}
-                </p>
+                <p className="text-red-500 text-sm mt-1">{String(formState.errors.phoneNumber.message)}</p>
             )}
         </div>
     );
